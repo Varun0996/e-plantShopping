@@ -13,11 +13,12 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
-    let total = 0;
+    let totalCost = 0;
     cart.forEach(product => {
+        
         totalCost += parseFloat(product.cost.substring(1)) * product.quantity;
     });
-    return total;
+    return totalCost;
   };
 
   const handleContinueShopping = (e) => {
