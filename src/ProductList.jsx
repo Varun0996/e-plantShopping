@@ -237,7 +237,7 @@ function ProductList({ onHomeClick }) {
         fontSize: '30px',
         textDecoration: 'none',
     }
-
+    
     const handleHomeClick = (e) => {
         e.preventDefault();
         onHomeClick();
@@ -288,7 +288,7 @@ function ProductList({ onHomeClick }) {
                     {plantsArray.map((category, index) => ( // Loop through each category in plantsArray
                     <div key={index}> {/* Unique key for each category div */}
                     <h1>
-                        <div>{category.category}</div> {/* Display the category name */}
+                    <div style={{ textAlign: 'center' }}>{category.category}</div> {/* Display the category name */}
                     </h1>
                     <div className="product-list"> {/* Container for the list of plant cards */}
                     {category.plants.map((plant, plantIndex) => ( // Loop through each plant in the current category
@@ -302,13 +302,20 @@ function ProductList({ onHomeClick }) {
                             {/* Display other plant details like description and cost */}
                         <div className="product-description">{plant.description}</div> {/* Display plant description */}
                         <div className="product-cost">{plant.cost}</div> {/* Display plant cost */}
-                            <button
+                            {!addedToCart[plant.name] ? (<button 
                                 className="product-button"
                                 disabled={addedToCart[plant.name]}
                                 onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
                             >
-                                Add to Cart
+                                {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
+                            </button>):<button 
+                                className="product-button addedToCart"
+                                disabled={addedToCart[plant.name]}
+                                onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
+                            >
+                                {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
                             </button>
+                            }
                         </div>
                     ))}
                     </div>
