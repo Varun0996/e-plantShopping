@@ -1,1 +1,1 @@
-# coding-project-template
+Includes the repository name e-plantShopping in the contents of the file.You can also mention the project name and provides a brief overview of your application
